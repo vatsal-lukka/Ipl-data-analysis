@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPL Data Analysis Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Loading IPL dashboard...</p>
+  </div>
+
+  <header class="topbar">
+    <a href="#home" class="brand">IPL Dashboard</a>
+    <nav class="nav-links">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#teams">Teams</a>
+      <a href="#players">Players</a>
+      <a href="#search">Search</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Data Science Portfolio Project</p>
+        <h1>IPL Data Analysis Dashboard</h1>
+        <p class="hero-text">
+          A responsive dashboard that explores IPL matches, teams, players, scores,
+          wickets, awards, venues, toss trends, and season-wise performance.
+        </p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="primary-button">View Dashboard</a>
+          <a href="#teams" class="secondary-button">Analyze Teams</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-section" id="dashboard">
+      <div class="section-heading">
+        <p class="eyebrow">Quick Summary</p>
+        <h2>IPL Overview</h2>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <span>Total Matches</span>
+          <strong id="totalMatches">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Total Teams</span>
+          <strong id="totalTeams">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Total Players</span>
+          <strong id="totalPlayers">0</strong>
+        </article>
+        <article class="summary-card">
+          <span>Total Seasons</span>
+          <strong id="totalSeasons">0</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="charts-section">
+      <div class="section-heading">
+        <p class="eyebrow">Charts</p>
+        <h2>Match and Performance Insights</h2>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card wide">
+          <h3>Matches Per Season</h3>
+          <div id="matchesPerSeasonChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card wide">
+          <h3>Team Wins</h3>
+          <div id="teamWinsChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Top Run Scorers</h3>
+          <div id="topRunScorersChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Top Wicket Takers</h3>
+          <div id="topWicketTakersChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Player of the Match Awards</h3>
+          <div id="playerAwardsChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Team Win Percentage</h3>
+          <div id="teamWinPercentageChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card wide">
+          <h3>Highest Team Scores</h3>
+          <div id="highestScoresChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card wide">
+          <h3>Runs Per Season</h3>
+          <div id="runsPerSeasonChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Top Venues</h3>
+          <div id="topVenuesChart" class="chart-box"></div>
+        </article>
+        <article class="chart-card">
+          <h3>Toss Decision Distribution</h3>
+          <div id="tossDecisionChart" class="chart-box"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="analysis-section" id="teams">
+      <div class="section-heading">
+        <p class="eyebrow">Team Analysis</p>
+        <h2>Explore Team Performance</h2>
+      </div>
+      <div class="analysis-panel">
+        <label for="teamSelect">Select Team</label>
+        <select id="teamSelect"></select>
+        <div class="metric-grid" id="teamMetrics"></div>
+      </div>
+    </section>
+
+    <section class="analysis-section" id="players">
+      <div class="section-heading">
+        <p class="eyebrow">Player Analysis</p>
+        <h2>Explore Player Performance</h2>
+      </div>
+      <div class="analysis-panel">
+        <label for="playerSelect">Select Player</label>
+        <select id="playerSelect"></select>
+        <div class="metric-grid" id="playerMetrics"></div>
+      </div>
+    </section>
+
+    <section class="search-section" id="search">
+      <div class="section-heading">
+        <p class="eyebrow">Search</p>
+        <h2>Find Teams and Players</h2>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search player or team name">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </section>
+  </main>
+
+  <button class="scroll-top" id="scrollTopButton" aria-label="Scroll to top">↑</button>
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="data/dashboard-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
